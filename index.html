@@ -11,9 +11,7 @@
 <script>
 try {
   var t = localStorage.getItem("theme-v2");
-  var l = localStorage.getItem("layout-v3");
   document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
-  document.documentElement.setAttribute("data-layout", (["banner","panel","spotlight","editorial","aurora","side"].indexOf(l) > -1) ? l : "banner");
 } catch (e) {}
 </script>
 <style>
@@ -91,28 +89,6 @@ h1, h2, h3, p, ul { margin: 0; }
 .who h1 { font-size: 1.55rem; font-weight: 700; margin-top: 0; letter-spacing: -0.01em; }
 .who .role { color: var(--muted); margin-top: 0.2rem; }
 
-html[data-layout="panel"] .page,
-html[data-layout="banner"] .page { max-width: none; }
-
-/* panel layout, photo fills the whole left side */
-html[data-layout="panel"] .page { padding: 0; gap: 0; grid-template-columns: 1fr; }
-html[data-layout="panel"] .side { position: relative; height: 24rem; padding: 0; overflow: hidden; text-align: left; }
-html[data-layout="panel"] .photo {
-  margin: 0; position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; padding: 0;
-  object-fit: cover; object-position: center 28%; background: none;
-}
-html[data-layout="panel"] .side::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to top, rgba(6,10,17,.88) 0%, rgba(6,10,17,.35) 45%, rgba(6,10,17,0) 70%);
-}
-html[data-layout="panel"] .who { position: absolute; left: 1.5rem; right: 1.5rem; bottom: 1.5rem; z-index: 2; color: #fff; }
-html[data-layout="panel"] .who h1 { font-size: 2rem; margin: 0; }
-html[data-layout="panel"] .who .role { color: rgba(255,255,255,.82); }
-html[data-layout="panel"] .who .links { position: static; margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
-html[data-layout="panel"] .who .links li { color: rgba(255,255,255,.82); }
-html[data-layout="panel"] .who .links a { color: #fff; }
-html[data-layout="panel"] main { padding: 2.2rem 1.5rem 3rem; }
-
 /* banner layout, wide card with the photo fading in from the right */
 html[data-layout="banner"] .page { max-width: 64rem; }
 html[data-layout="banner"] .side {
@@ -161,13 +137,6 @@ h3.group:first-of-type { margin-top: 0; }
 footer { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem 3rem; color: var(--muted); font-size: 0.9rem; }
 
 @media (min-width: 52rem) {
-  html[data-layout="side"] .page { grid-template-columns: 15rem 1fr; gap: 4rem; padding-top: 4rem; }
-  html[data-layout="side"] .side { text-align: left; position: sticky; top: 5.5rem; align-self: start; }
-  html[data-layout="panel"] .page { grid-template-columns: minmax(20rem, 42%) 1fr; }
-  html[data-layout="panel"] .side { position: sticky; top: var(--top); height: calc(100vh - var(--top)); align-self: start; }
-  html[data-layout="panel"] .who { left: 2.5rem; right: 2.5rem; bottom: 2.5rem; }
-  html[data-layout="panel"] .who h1 { font-size: 2.6rem; }
-  html[data-layout="panel"] main { padding: 4rem 3.5rem 4rem; max-width: 46rem; }
   html[data-layout="banner"] .side { height: 26rem; }
   html[data-layout="banner"] .photo {
     left: auto; right: 0; width: 58%;
@@ -175,7 +144,6 @@ footer { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem 3rem; color: var(--
     mask-image: linear-gradient(to right, transparent 0%, #000 55%);
   }
   html[data-layout="banner"] .who { top: auto; max-width: 55%; left: 2.5rem; bottom: 2.5rem; }
-  html[data-layout="panel"] .topbar-in { max-width: none; padding: 0 2.5rem; }
   .row { grid-template-columns: 7.5rem 1fr; }
 }
 @media (max-width: 40rem) {
@@ -187,90 +155,9 @@ footer { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem 3rem; color: var(--
   .view.active { animation: none; }
 }
 
-/* layout picker */
-.picker { position: relative; }
-.menu {
-  position: absolute; right: 0; top: calc(100% + 0.5rem); z-index: 40; list-style: none; margin: 0; padding: 0.4rem;
-  min-width: 10.5rem; background: var(--panel); border: 1px solid var(--line); border-radius: 0.8rem;
-  box-shadow: 0 14px 34px rgba(0,0,0,.35);
-}
-.menu[hidden] { display: none; }
-.menu button {
-  width: 100%; text-align: left; background: none; border: 0; color: var(--ink); font: inherit; font-size: 0.95rem;
-  padding: 0.5rem 0.8rem; border-radius: 0.5rem; cursor: pointer;
-}
-.menu button:hover { background: var(--bg); }
-.menu button[aria-current="true"] { color: var(--accent); font-weight: 500; }
-
-.ambient { display: none; }
-.who h1 span { display: inline; }
-
-/* spotlight, centred hero with a glowing photo */
-html[data-layout="spotlight"] .ambient {
-  display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(60rem 28rem at 50% -4%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%);
-}
-html[data-layout="spotlight"] .page { max-width: 46rem; grid-template-columns: 1fr; gap: 2.4rem; padding-top: 3rem; }
-html[data-layout="spotlight"] .side { text-align: center; }
-html[data-layout="spotlight"] .photo {
-  width: 12rem; height: 12rem; border: 0; padding: 0; margin: 0 auto 1.5rem; object-position: center 24%;
-  box-shadow: 0 0 0 6px var(--bg), 0 0 0 8px var(--accent), 0 0 70px color-mix(in srgb, var(--accent) 50%, transparent);
-}
-html[data-layout="spotlight"] .who h1 { font-size: clamp(2.4rem, 8vw, 3.8rem); letter-spacing: -0.02em; }
-html[data-layout="spotlight"] .who .role { font-size: 1.1rem; }
-html[data-layout="spotlight"] .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.3rem; }
-html[data-layout="spotlight"] main { background: var(--panel); border: 1px solid var(--line); border-radius: 1.2rem; padding: 2rem 1.6rem; }
-
-/* editorial, big type and an arched photo */
-html[data-layout="editorial"] .page { max-width: 64rem; grid-template-columns: 1fr; gap: 3rem; padding-top: 2.5rem; }
-html[data-layout="editorial"] .side { display: grid; grid-template-columns: 1fr; gap: 2.2rem; text-align: left; }
-html[data-layout="editorial"] .photo {
-  order: -1; width: 100%; max-width: 15rem; height: auto; aspect-ratio: 4 / 5; border: 0; padding: 0; margin: 0 0 0.6rem;
-  border-radius: 999px 999px 1.2rem 1.2rem; object-position: center 22%;
-  outline: 2px solid var(--accent); outline-offset: 10px;
-}
-html[data-layout="editorial"] .who h1 { font-size: clamp(3.2rem, 14vw, 6.8rem); line-height: 0.95; letter-spacing: -0.03em; }
-html[data-layout="editorial"] .who h1 span { display: block; }
-html[data-layout="editorial"] .who h1 span:first-child { font-weight: 300; }
-html[data-layout="editorial"] .who .role { font-size: 1.2rem; margin-top: 1.4rem; }
-html[data-layout="editorial"] .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.3rem; margin-top: 1.2rem; }
-html[data-layout="editorial"] main { border-top: 1px solid var(--line); padding-top: 2.5rem; max-width: 46rem; }
-
-/* aurora, blurred photo glow with glass panels */
-html[data-layout="aurora"] .ambient {
-  display: block; position: fixed; inset: -12%; z-index: -2; pointer-events: none;
-  background: url("photo.jpg") center 20% / cover; filter: blur(80px) saturate(1.6); opacity: 0.6;
-}
-html[data-layout="aurora"] .ambient::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--bg) 45%, transparent); }
-html[data-layout="aurora"][data-theme="dark"] .ambient { filter: blur(90px) saturate(2.4) brightness(0.8); opacity: 0.16; }
-html[data-layout="aurora"][data-theme="dark"] .ambient::after { background: color-mix(in srgb, var(--accent) 10%, transparent); }
-html[data-layout="aurora"] .page { max-width: 60rem; grid-template-columns: 1fr; gap: 1.4rem; padding-top: 2.5rem; }
-html[data-layout="aurora"] .side,
-html[data-layout="aurora"] main {
-  background: color-mix(in srgb, var(--panel) 58%, transparent);
-  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); border-radius: 1.4rem;
-}
-html[data-layout="aurora"] .side { display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; padding: 1.6rem; text-align: left; }
-html[data-layout="aurora"] .photo {
-  width: 8rem; height: 8rem; flex: none; border: 0; padding: 0; margin: 0; border-radius: 1.2rem; object-position: center 22%;
-}
-html[data-layout="aurora"] .who h1 { font-size: clamp(2rem, 6vw, 2.8rem); }
-html[data-layout="aurora"] .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
-html[data-layout="aurora"] main { padding: 2rem 1.6rem; }
-
-@media (min-width: 52rem) {
-  html[data-layout="editorial"] .side { grid-template-columns: 1fr auto; align-items: end; gap: 3rem; }
-  html[data-layout="editorial"] .photo { order: 2; max-width: 17rem; margin: 0 0.8rem 0.8rem 0; }
-  html[data-layout="aurora"] .side { flex-direction: row; align-items: center; gap: 2rem; padding: 2rem; }
-  html[data-layout="aurora"] .photo { width: 10.5rem; height: 10.5rem; }
-  html[data-layout="aurora"] main { padding: 2.5rem 2.4rem; }
-  html[data-layout="spotlight"] main { padding: 2.5rem 2.4rem; }
-}
 </style>
 </head>
 <body>
-<div class="ambient" aria-hidden="true"></div>
 
 <header class="topbar">
   <div class="topbar-in">
@@ -283,20 +170,6 @@ html[data-layout="aurora"] main { padding: 2rem 1.6rem; }
       <a href="#cv" data-tab="cv">CV</a>
     </nav>
     <div class="tools">
-      <div class="picker">
-        <button class="toggle" id="layoutToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose layout">
-          <span aria-hidden="true">▣</span>
-          <span class="lbl" id="layoutLabel">Banner</span>
-        </button>
-        <ul class="menu" id="layoutMenu" hidden>
-          <li><button type="button" data-l="banner">Banner</button></li>
-          <li><button type="button" data-l="spotlight">Spotlight</button></li>
-          <li><button type="button" data-l="editorial">Editorial</button></li>
-          <li><button type="button" data-l="aurora">Aurora</button></li>
-          <li><button type="button" data-l="panel">Panel</button></li>
-          <li><button type="button" data-l="side">Classic</button></li>
-        </ul>
-      </div>
       <button class="toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
         <span id="themeIcon" aria-hidden="true">☀</span>
         <span class="lbl" id="themeLabel">Light</span>
@@ -489,37 +362,6 @@ html[data-layout="aurora"] main { padding: 2rem 1.6rem; }
   });
   paint();
 
-  var lbtn = document.getElementById("layoutToggle");
-  var llabel = document.getElementById("layoutLabel");
-  var menu = document.getElementById("layoutMenu");
-  var items = menu.querySelectorAll("button");
-  function paintLayout() {
-    var cur = root.getAttribute("data-layout");
-    items.forEach(function (b) {
-      var on = b.getAttribute("data-l") === cur;
-      if (on) { b.setAttribute("aria-current", "true"); llabel.textContent = b.textContent; }
-      else b.removeAttribute("aria-current");
-    });
-  }
-  function closeMenu() { menu.hidden = true; lbtn.setAttribute("aria-expanded", "false"); }
-  lbtn.addEventListener("click", function (e) {
-    e.stopPropagation();
-    var open = menu.hidden;
-    menu.hidden = !open;
-    lbtn.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  items.forEach(function (b) {
-    b.addEventListener("click", function () {
-      var next = b.getAttribute("data-l");
-      root.setAttribute("data-layout", next);
-      try { localStorage.setItem("layout-v3", next); } catch (e) {}
-      paintLayout();
-      closeMenu();
-    });
-  });
-  document.addEventListener("click", closeMenu);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
-  paintLayout();
 })();
 </script>
 </body>
