@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shirzad (John) Jahandoost</title>
+<meta name="description" content="Doctoral applicant in strategy and organisation. Research on attention, decision-making and open strategy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f7f4;
+  --ink: #1d2a2e;
+  --muted: #5b6b70;
+  --line: #d5dbd6;
+  --accent: #1f5f6b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #13191b;
+    --ink: #e7ece9;
+    --muted: #9aaaa9;
+    --line: #2a3639;
+    --accent: #7cc4cf;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 5rem;
+}
+h1, h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+}
+h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+.role { color: var(--muted); font-size: 1.15rem; margin: 0.75rem 0 1.5rem; }
+.intro { max-width: 36rem; margin: 0 0 1.5rem; }
+nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+section { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+ul.topics { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+ul.topics li {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.25rem 0.9rem;
+  font-size: 0.97rem;
+}
+.paper h3 { margin: 0 0 0.25rem; font-size: 1.05rem; font-weight: 500; }
+.paper p { margin: 0.2rem 0; color: var(--muted); }
+.status { color: var(--ink); }
+dl { margin: 0; display: grid; grid-template-columns: 1fr; gap: 1.1rem; }
+dt { font-weight: 500; }
+dd { margin: 0; color: var(--muted); }
+footer { margin-top: 4rem; color: var(--muted); font-size: 0.95rem; }
+@media (min-width: 40rem) {
+  dl { grid-template-columns: 9rem 1fr; gap: 1.1rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Shirzad (John) Jahandoost</h1>
+    <p class="role">Doctoral applicant in strategy and organisation</p>
+    <p class="intro">I study how managers and practitioners decide where to look, and what that means for the choices they make. My work so far looks at attention and acquisitions. My next project looks at how practitioners compete and collaborate in open strategy.</p>
+    <nav aria-label="Page sections">
+      <a href="#research">Research</a>
+      <a href="#papers">Papers</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="research">
+    <h2>Research interests</h2>
+    <ul class="topics">
+      <li>Open strategy</li>
+      <li>Strategy as practice</li>
+      <li>Attention and decision-making</li>
+      <li>Organisational change</li>
+      <li>Paradox and ambidexterity</li>
+      <li>Digital transformation</li>
+      <li>Qualitative methods</li>
+    </ul>
+  </section>
+
+  <section id="papers">
+    <h2>Papers</h2>
+    <div class="paper">
+      <h3>Acquiring under Pressure: How Environmental Conditions and Relative Performance Shape Target Search and Integration Behaviour</h3>
+      <p>With R. Barwinski, F. Bauer, T. Chaturvedi and M. Friesl</p>
+      <p class="status">Under major revision at Long Range Planning</p>
+      <p>Survey study of 135 German mid-sized industrial acquirers.</p>
+    </div>
+  </section>
+
+  <section id="background">
+    <h2>Background</h2>
+    <dl>
+      <dt>Research</dt>
+      <dd>Associate researcher, Bristol Gambling Research Group</dd>
+      <dt>Teaching</dt>
+      <dd>More than 600 paid teaching hours</dd>
+      <dt>Education</dt>
+      <dd>MSc-level Business and Management, Islamic Azad University (2018 to 2020)</dd>
+      <dt>Methods</dt>
+      <dd>NVivo, STATA, SmartPLS, Python, R, qualitative interviewing</dd>
+    </dl>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Write to me at <a href="mailto:your.email@example.com">your.email@example.com</a>. You can also find me on <a href="https://www.linkedin.com/">LinkedIn</a> and <a href="https://github.com/">GitHub</a>.</p>
+  </section>
+
+  <footer>&copy; 2026 Shirzad Jahandoost</footer>
+</main>
+</body>
+</html>
