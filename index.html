@@ -1,32 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shirzad (John) Jahandoost</title>
+<title>Shirzad (John) Jahandoost | Strategy and Organisation Research</title>
 <meta name="description" content="Doctoral applicant in strategy and organisation. Research on attention, decision-making and open strategy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+try {
+  var t = localStorage.getItem("theme");
+  document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+} catch (e) {}
+</script>
 <style>
-:root {
-  --bg: #f6f7f4;
-  --ink: #1d2a2e;
-  --muted: #5b6b70;
-  --line: #d5dbd6;
-  --accent: #1f5f6b;
+:root[data-theme="dark"] {
+  --bg: #0a1020;
+  --surface: #121a2f;
+  --surface-2: #19233e;
+  --ink: #eef1f7;
+  --muted: #a3aec6;
+  --line: #243050;
+  --accent: #e0b25c;
+  --accent-ink: #1a1405;
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #13191b;
-    --ink: #e7ece9;
-    --muted: #9aaaa9;
-    --line: #2a3639;
-    --accent: #7cc4cf;
-  }
+:root[data-theme="light"] {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --surface-2: #eeebe3;
+  --ink: #131a2b;
+  --muted: #55607a;
+  --line: #dcd7ca;
+  --accent: #9a6a12;
+  --accent-ink: #ffffff;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body {
   margin: 0;
   background: var(--bg);
@@ -34,102 +46,230 @@ body {
   font-family: "Instrument Sans", system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.65;
+  transition: background .25s, color .25s;
 }
 a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.wrap {
-  max-width: 44rem;
-  margin: 0 auto;
-  padding: 4rem 1.5rem 5rem;
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { font-family: "Fraunces", Georgia, serif; line-height: 1.12; margin: 0; }
+.container { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+
+/* header */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
 }
-h1, h2 {
-  font-family: "Fraunces", Georgia, serif;
-  font-weight: 600;
-  line-height: 1.15;
-  margin: 0;
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 0; }
+.brand { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+.menu { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+.menu a.link { color: var(--muted); text-decoration: none; font-size: 0.98rem; font-weight: 500; }
+.menu a.link:hover { color: var(--ink); }
+.toggle {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 0.35rem 0.85rem; font: inherit; font-size: 0.9rem; cursor: pointer;
 }
-h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); letter-spacing: -0.02em; }
-h2 { font-size: 1.5rem; margin-bottom: 1rem; }
-.role { color: var(--muted); font-size: 1.15rem; margin: 0.75rem 0 1.5rem; }
-.intro { max-width: 36rem; margin: 0 0 1.5rem; }
-nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
-section { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
-ul.topics { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-ul.topics li {
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.25rem 0.9rem;
-  font-size: 0.97rem;
+.toggle:hover { background: var(--surface-2); }
+
+/* hero */
+.hero { padding: 5.5rem 0 4.5rem; }
+.hero h1 { font-size: clamp(2.8rem, 8vw, 5.4rem); font-weight: 700; letter-spacing: -0.025em; max-width: 14ch; }
+.hero .lead { font-size: 1.25rem; color: var(--muted); max-width: 38rem; margin: 1.6rem 0 2.2rem; }
+.btns { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 0.8rem 1.4rem; border-radius: 0.5rem;
+  font-weight: 600; text-decoration: none; border: 1px solid var(--accent);
 }
-.paper h3 { margin: 0 0 0.25rem; font-size: 1.05rem; font-weight: 500; }
-.paper p { margin: 0.2rem 0; color: var(--muted); }
-.status { color: var(--ink); }
-dl { margin: 0; display: grid; grid-template-columns: 1fr; gap: 1.1rem; }
-dt { font-weight: 500; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { color: var(--accent); }
+.btn:hover { filter: brightness(1.08); }
+.facts {
+  display: flex; flex-wrap: wrap; gap: 0.6rem 2rem;
+  margin-top: 2.8rem; padding-top: 1.4rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.97rem;
+}
+.facts span::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); margin-right: 0.6rem; }
+
+/* sections */
+section.block { padding: 4.5rem 0; border-top: 1px solid var(--line); }
+section.alt { background: var(--surface); }
+.block h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 1rem; }
+.block .sub { color: var(--muted); max-width: 40rem; margin: 0 0 2.4rem; }
+.grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.card {
+  background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: 0.9rem; padding: 1.6rem;
+}
+.alt .card { background: var(--bg); }
+.card h3 { font-size: 1.25rem; margin-bottom: 0.6rem; }
+.card p { margin: 0; color: var(--muted); }
+.about { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+.about p { margin: 0 0 1rem; max-width: 40rem; }
+.chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chips li { border: 1px solid var(--line); border-radius: 999px; padding: 0.25rem 0.9rem; font-size: 0.95rem; color: var(--muted); }
+.paper { background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0.6rem; padding: 1.5rem; }
+.paper h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.paper p { margin: 0.25rem 0; color: var(--muted); }
+.paper .status { color: var(--ink); font-weight: 600; }
+dl { margin: 0; display: grid; gap: 1.1rem 2rem; grid-template-columns: 1fr; }
+dt { font-weight: 600; }
 dd { margin: 0; color: var(--muted); }
-footer { margin-top: 4rem; color: var(--muted); font-size: 0.95rem; }
-@media (min-width: 40rem) {
-  dl { grid-template-columns: 9rem 1fr; gap: 1.1rem 1.5rem; }
+.contact-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: 1rem; padding: 2.2rem; }
+.contact-box p { margin: 0 0 1.4rem; max-width: 34rem; color: var(--muted); }
+footer { padding: 2.2rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.93rem; }
+
+@media (min-width: 48rem) {
+  .about { grid-template-columns: 1.4fr 1fr; }
+  dl { grid-template-columns: 9rem 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body { transition: none; }
 }
 </style>
 </head>
 <body>
-<main class="wrap">
-  <header>
-    <h1>Shirzad (John) Jahandoost</h1>
-    <p class="role">Doctoral applicant in strategy and organisation</p>
-    <p class="intro">I study how managers and practitioners decide where to look, and what that means for the choices they make. My work so far looks at attention and acquisitions. My next project looks at how practitioners compete and collaborate in open strategy.</p>
-    <nav aria-label="Page sections">
-      <a href="#research">Research</a>
-      <a href="#papers">Papers</a>
-      <a href="#background">Background</a>
-      <a href="#contact">Contact</a>
+
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="#top">S. Jahandoost</a>
+    <nav class="menu" aria-label="Main">
+      <a class="link" href="#about">About</a>
+      <a class="link" href="#research">Research</a>
+      <a class="link" href="#papers">Papers</a>
+      <a class="link" href="#contact">Contact</a>
+      <button class="toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
+        <span id="themeIcon" aria-hidden="true">☀</span>
+        <span id="themeLabel">Light</span>
+      </button>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <section id="research">
-    <h2>Research interests</h2>
-    <ul class="topics">
-      <li>Open strategy</li>
-      <li>Strategy as practice</li>
-      <li>Attention and decision-making</li>
-      <li>Organisational change</li>
-      <li>Paradox and ambidexterity</li>
-      <li>Digital transformation</li>
-      <li>Qualitative methods</li>
-    </ul>
-  </section>
-
-  <section id="papers">
-    <h2>Papers</h2>
-    <div class="paper">
-      <h3>Acquiring under Pressure: How Environmental Conditions and Relative Performance Shape Target Search and Integration Behaviour</h3>
-      <p>With R. Barwinski, F. Bauer, T. Chaturvedi and M. Friesl</p>
-      <p class="status">Under major revision at Long Range Planning</p>
-      <p>Survey study of 135 German mid-sized industrial acquirers.</p>
+<main id="top">
+  <section class="hero">
+    <div class="container">
+      <h1>Where managers look shapes what they choose.</h1>
+      <p class="lead">I am Shirzad (John) Jahandoost, a doctoral applicant in strategy and organisation. I study attention, decision-making and how practitioners compete and collaborate in open strategy.</p>
+      <div class="btns">
+        <a class="btn primary" href="#research">See my research</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+      <div class="facts">
+        <span>Paper under major revision at Long Range Planning</span>
+        <span>600+ hours of teaching</span>
+        <span>Quantitative and qualitative methods</span>
+      </div>
     </div>
   </section>
 
-  <section id="background">
-    <h2>Background</h2>
-    <dl>
-      <dt>Research</dt>
-      <dd>Associate researcher, Bristol Gambling Research Group</dd>
-      <dt>Teaching</dt>
-      <dd>More than 600 paid teaching hours</dd>
-      <dt>Education</dt>
-      <dd>MSc-level Business and Management, Islamic Azad University (2018 to 2020)</dd>
-      <dt>Methods</dt>
-      <dd>NVivo, STATA, SmartPLS, Python, R, qualitative interviewing</dd>
-    </dl>
+  <section class="block alt" id="about">
+    <div class="container about">
+      <div>
+        <h2>About me</h2>
+        <p>I work on how attention gets structured inside organisations, and how that changes the decisions people reach. My first project looks at acquisitions. I ask how pressure and relative performance change the way firms search for targets and integrate them.</p>
+        <p>My next project moves to open strategy. I want to understand how practitioners who compete with each other still collaborate, using a strategy as practice lens.</p>
+        <p>I have worked as an associate researcher with the Bristol Gambling Research Group and taught more than 600 paid hours.</p>
+      </div>
+      <div>
+        <h3 style="margin-bottom:1rem">Methods and tools</h3>
+        <ul class="chips">
+          <li>NVivo</li><li>STATA</li><li>SmartPLS</li><li>Python</li><li>R</li><li>Interviews</li><li>Academic writing</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Write to me at <a href="mailto:your.email@example.com">your.email@example.com</a>. You can also find me on <a href="https://www.linkedin.com/">LinkedIn</a> and <a href="https://github.com/">GitHub</a>.</p>
+  <section class="block" id="research">
+    <div class="container">
+      <h2>Research directions</h2>
+      <p class="sub">Three threads run through my work.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Open strategy</h3>
+          <p>How practitioners compete and collaborate when strategy work opens up to people beyond the top team.</p>
+        </article>
+        <article class="card">
+          <h3>Attention and decisions</h3>
+          <p>How attention is split, structured and crowded out, and what that does to the choices managers make.</p>
+        </article>
+        <article class="card">
+          <h3>Change and paradox</h3>
+          <p>How organisations handle tensions such as exploration and exploitation during digital change.</p>
+        </article>
+      </div>
+    </div>
   </section>
 
-  <footer>&copy; 2026 Shirzad Jahandoost</footer>
+  <section class="block alt" id="papers">
+    <div class="container">
+      <h2>Papers</h2>
+      <p class="sub">My first academic paper is with colleagues from the acquisitions literature.</p>
+      <article class="paper">
+        <h3>Acquiring under Pressure. How Environmental Conditions and Relative Performance Shape Target Search and Integration Behaviour</h3>
+        <p>With R. Barwinski, F. Bauer, T. Chaturvedi and M. Friesl</p>
+        <p class="status">Under major revision at Long Range Planning</p>
+        <p>A survey study of 135 German mid-sized industrial acquirers.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="background">
+    <div class="container">
+      <h2>Background</h2>
+      <dl>
+        <dt>Research</dt>
+        <dd>Associate researcher, Bristol Gambling Research Group</dd>
+        <dt>Teaching</dt>
+        <dd>More than 600 paid teaching hours</dd>
+        <dt>Education</dt>
+        <dd>Master of Business and Management, Islamic Azad University (2018 to 2020)</dd>
+        <dt>Interests</dt>
+        <dd>Technology adoption, open innovation, emotions in organisations, qualitative methods</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block alt" id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <h2>Let us talk</h2>
+        <p>I am looking for a doctoral supervisor and a programme where open strategy and attention research can sit together. If that sounds close to your work, write to me.</p>
+        <div class="btns">
+          <a class="btn primary" href="mailto:your.email@example.com">your.email@example.com</a>
+          <a class="btn ghost" href="https://www.linkedin.com/">LinkedIn</a>
+          <a class="btn ghost" href="https://github.com/">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="container">&copy; 2026 Shirzad Jahandoost</div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById("themeToggle");
+  var icon = document.getElementById("themeIcon");
+  var label = document.getElementById("themeLabel");
+  function paint() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    icon.textContent = dark ? "☀" : "☾";
+    label.textContent = dark ? "Light" : "Dark";
+  }
+  btn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+  paint();
+})();
+</script>
 </body>
 </html>
