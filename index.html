@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>John Jahandoost | PhD Applicant in Strategy and Organisation</title>
-<meta name="description" content="PhD applicant researching organisational change, strategic paradoxes, ambidexterity and managerial cognition.">
+<title>John Jahandoost | Strategy and Organisation Research</title>
+<meta name="description" content="PhD applicant researching attention, decision-making, paradox and open strategy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <script>
 try {
   var t = localStorage.getItem("theme");
@@ -17,288 +17,300 @@ try {
 <style>
 :root { --font: "Roboto", system-ui, sans-serif; }
 :root[data-theme="dark"] {
-  --bg: #0a1020;
-  --surface: #121a2f;
-  --surface-2: #19233e;
-  --ink: #eef1f7;
-  --muted: #a8b3ca;
-  --line: #243050;
-  --accent: #6fb3ea;
-  --accent-ink: #06121f;
+  --bg: #0d141d;
+  --panel: #131c28;
+  --ink: #e9edf3;
+  --muted: #98a5b8;
+  --line: #223042;
+  --accent: #78b4e6;
+  --accent-ink: #07121e;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
-  --bg: #f6f8fb;
-  --surface: #ffffff;
-  --surface-2: #edf1f7;
-  --ink: #131a2b;
-  --muted: #55607a;
-  --line: #d9e0ec;
-  --accent: #2a6090;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #121a26;
+  --muted: #56627a;
+  --line: #dde3ec;
+  --accent: #25598a;
   --accent-ink: #ffffff;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--font); font-size: 1.0625rem; line-height: 1.65;
+  font-family: var(--font); font-size: 1.0625rem; line-height: 1.7;
   transition: background .25s, color .25s;
 }
 a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-h1, h2, h3 { font-family: var(--font); line-height: 1.15; margin: 0; font-weight: 700; }
-.container { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, p, ul { margin: 0; }
 
-.site-header {
-  position: sticky; top: 0; z-index: 10;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+/* top bar */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
 }
-.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 0; flex-wrap: wrap; }
-.brand { font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
-.menu { display: flex; align-items: center; gap: 1.3rem; flex-wrap: wrap; }
-.menu a.link { color: var(--muted); text-decoration: none; font-size: 0.97rem; font-weight: 500; }
-.menu a.link:hover { color: var(--ink); }
-.toggle {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  background: var(--surface); color: var(--ink); border: 1px solid var(--line);
-  border-radius: 999px; padding: 0.35rem 0.85rem; font: inherit; font-size: 0.9rem; cursor: pointer;
+.topbar-in {
+  max-width: 64rem; margin: 0 auto; padding: 0 1.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
 }
-.toggle:hover { background: var(--surface-2); }
+.tabs { display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a {
+  color: var(--muted); text-decoration: none; font-weight: 500; font-size: 0.97rem;
+  padding: 1rem 0.85rem; border-bottom: 2px solid transparent; white-space: nowrap;
+}
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+.toggle {
+  flex: none; display: inline-flex; align-items: center; gap: 0.45rem;
+  background: transparent; color: var(--ink); border: 1px solid var(--line);
+  border-radius: 999px; padding: 0.3rem 0.8rem; font: inherit; font-size: 0.88rem; cursor: pointer;
+}
+.toggle:hover { background: var(--panel); }
 
-.hero { padding: 4.5rem 0 4rem; }
-.hero-grid { display: grid; gap: 2.5rem; align-items: center; grid-template-columns: 1fr; }
-.photo { width: 13rem; height: 13rem; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); order: -1; }
-.hero h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); letter-spacing: -0.02em; }
-.hero .role { color: var(--accent); font-weight: 500; font-size: 1.2rem; margin: 0.8rem 0 0; }
-.hero .lead { font-size: 1.15rem; color: var(--muted); max-width: 38rem; margin: 1.4rem 0 2rem; }
-.btns { display: flex; gap: 0.9rem; flex-wrap: wrap; }
-.btn { display: inline-block; padding: 0.75rem 1.4rem; border-radius: 0.5rem; font-weight: 500; text-decoration: none; border: 1px solid var(--accent); }
-.btn.primary { background: var(--accent); color: var(--accent-ink); }
-.btn.ghost { color: var(--accent); }
+/* layout */
+.page { max-width: 64rem; margin: 0 auto; padding: 3rem 1.5rem 4rem; display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+.side { text-align: center; }
+.photo { width: 10rem; height: 10rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); padding: 4px; background: var(--bg); }
+.side h1 { font-size: 1.55rem; font-weight: 700; margin-top: 1.1rem; letter-spacing: -0.01em; }
+.side .role { color: var(--muted); margin-top: 0.2rem; }
+.links { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: 0.5rem; font-size: 0.97rem; }
+.links li { color: var(--muted); }
+.links a { text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+
+/* views */
+.view { display: none; }
+.view.active { display: block; animation: rise .35s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.statement { font-size: clamp(1.7rem, 3.6vw, 2.35rem); font-weight: 300; line-height: 1.25; letter-spacing: -0.015em; max-width: 34rem; }
+.view p + p { margin-top: 1rem; }
+.lede { margin-top: 1.6rem; max-width: 38rem; color: var(--muted); }
+h2.title { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 1.6rem; }
+h3.group { font-size: 0.95rem; font-weight: 500; color: var(--muted); margin: 2.2rem 0 0.4rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); }
+h3.group:first-of-type { margin-top: 0; }
+
+.row { display: grid; gap: 0.2rem 1.5rem; grid-template-columns: 1fr; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.row .when { color: var(--accent); font-weight: 500; font-size: 0.95rem; }
+.row h4 { margin: 0; font-size: 1.05rem; font-weight: 500; line-height: 1.4; }
+.row p { color: var(--muted); font-size: 0.99rem; margin-top: 0.25rem; }
+.row .status { color: var(--ink); }
+
+.themes { display: grid; gap: 0; }
+.theme { padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+.theme h4 { margin: 0; font-size: 1.1rem; font-weight: 500; }
+.theme p { color: var(--muted); margin-top: 0.3rem; max-width: 38rem; }
+
+.tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.tags li { border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.85rem; font-size: 0.93rem; color: var(--muted); }
+.btn {
+  display: inline-block; margin-top: 1.6rem; padding: 0.7rem 1.3rem; border-radius: 0.5rem;
+  background: var(--accent); color: var(--accent-ink); font-weight: 500; text-decoration: none;
+}
 .btn:hover { filter: brightness(1.1); }
+footer { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem 3rem; color: var(--muted); font-size: 0.9rem; }
 
-section.block { padding: 4.2rem 0; border-top: 1px solid var(--line); }
-section.alt { background: var(--surface); }
-.block h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 1.6rem; }
-.grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
-.card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 0.9rem; padding: 1.5rem; }
-.alt .card { background: var(--bg); }
-.card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
-.card p, .card li { color: var(--muted); }
-.card p { margin: 0; }
-.about p { margin: 0 0 1rem; max-width: 42rem; }
-.chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.chips li { border: 1px solid var(--line); border-radius: 999px; padding: 0.25rem 0.9rem; font-size: 0.95rem; color: var(--muted); }
-.sub-h { font-size: 1.1rem; margin: 2rem 0 0.9rem; }
-
-.entry { background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0.6rem; padding: 1.4rem 1.5rem; margin-bottom: 1rem; }
-.alt .entry { background: var(--bg); }
-.entry .top { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.entry h3 { font-size: 1.1rem; }
-.entry .when { color: var(--accent); font-weight: 500; white-space: nowrap; }
-.entry p { margin: 0.3rem 0 0; color: var(--muted); }
-.entry .status { color: var(--ink); font-weight: 500; }
-.entry em { color: var(--ink); }
-
-.contact-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: 1rem; padding: 2.2rem; }
-.contact-box p { margin: 0 0 1.4rem; max-width: 36rem; color: var(--muted); }
-footer { padding: 2.2rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.93rem; }
-
-@media (min-width: 48rem) {
-  .hero-grid { grid-template-columns: 1fr auto; }
-  .photo { order: 2; width: 15rem; height: 15rem; }
+@media (min-width: 52rem) {
+  .page { grid-template-columns: 15rem 1fr; gap: 4rem; padding-top: 4rem; }
+  .side { text-align: left; position: sticky; top: 5.5rem; align-self: start; }
+  .row { grid-template-columns: 7.5rem 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   body { transition: none; }
+  .view.active { animation: none; }
 }
 </style>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="container bar">
-    <a class="brand" href="#top">John Jahandoost</a>
-    <nav class="menu" aria-label="Main">
-      <a class="link" href="#about">About</a>
-      <a class="link" href="#achievements">Achievements</a>
-      <a class="link" href="#experience">Experience</a>
-      <a class="link" href="#education">Education</a>
-      <a class="link" href="#contact">Contact</a>
-      <button class="toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
-        <span id="themeIcon" aria-hidden="true">☀</span>
-        <span id="themeLabel">Light</span>
-      </button>
+<header class="topbar">
+  <div class="topbar-in">
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <a href="#about" data-tab="about">About</a>
+      <a href="#research" data-tab="research">Research</a>
+      <a href="#publications" data-tab="publications">Publications</a>
+      <a href="#talks" data-tab="talks">Talks</a>
+      <a href="#experience" data-tab="experience">Experience</a>
+      <a href="#cv" data-tab="cv">CV</a>
     </nav>
+    <button class="toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
+      <span id="themeIcon" aria-hidden="true">☀</span>
+      <span id="themeLabel">Light</span>
+    </button>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <h1>John Jahandoost</h1>
-        <p class="role">PhD Applicant</p>
-        <p class="lead">A highly motivated researcher concentrated in organisational change, strategic paradoxes, ambidexterity and managerial cognition. My recent work examines how environmental pressures and relative performance shape acquirer behaviour in target search and integration.</p>
-        <div class="btns">
-          <a class="btn primary" href="#achievements">See my work</a>
-          <a class="btn ghost" href="#contact">Get in touch</a>
+<div class="page">
+  <aside class="side">
+    <img class="photo" src="photo.jpg" alt="Portrait of John Jahandoost">
+    <h1>John Jahandoost</h1>
+    <p class="role">PhD applicant in strategy and organisation</p>
+    <ul class="links">
+      <li>Guilan, Iran</li>
+      <li><a href="mailto:jahandoost21@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+      <li><a href="https://orcid.org/">ORCID</a></li>
+    </ul>
+  </aside>
+
+  <main id="main" tabindex="-1">
+
+    <section class="view" data-view="about">
+      <p class="statement">I study how pressure and performance shape where managers direct their attention.</p>
+      <p class="lede">I am a researcher concentrated in organisational change, strategic paradoxes, ambidexterity and managerial cognition. My recent work examines how environmental pressures and relative performance shape acquirer behaviour in target search and integration.</p>
+      <p class="lede" style="margin-top:1rem">I bring quantitative and qualitative methods to these questions, along with paid teaching and research experience at the University of Bristol.</p>
+      <a class="btn" href="#publications">See my publications</a>
+    </section>
+
+    <section class="view" data-view="research">
+      <h2 class="title">Research</h2>
+      <div class="themes">
+        <div class="theme">
+          <h4>Attention and decision-making</h4>
+          <p>How attention fragments, how cue ambiguity changes what gets noticed, and how that plays out across the life of an acquisition.</p>
+        </div>
+        <div class="theme">
+          <h4>Paradox and ambidexterity</h4>
+          <p>How organisations hold competing demands together during change.</p>
+        </div>
+        <div class="theme">
+          <h4>Open strategy and innovation</h4>
+          <p>A practice-based view of how strategy work opens up and who takes part in it.</p>
+        </div>
+        <div class="theme">
+          <h4>Emotions, technology and transformation</h4>
+          <p>How emotions and technology adoption shape digital transformation.</p>
         </div>
       </div>
-      <img class="photo" src="photo.jpg" alt="Portrait of John Jahandoost">
-    </div>
-  </section>
+      <ul class="tags" aria-label="Research interests">
+        <li>Attention-based view</li>
+        <li>Attentional fragmentation</li>
+        <li>Mixed-methods design</li>
+        <li>Practice-based view</li>
+        <li>Digital transformation</li>
+      </ul>
+    </section>
 
-  <section class="block alt" id="about">
-    <div class="container about">
-      <h2>Interests and skills</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Research interests</h3>
-          <ul class="chips">
-            <li>Attentional fragmentation</li>
-            <li>Attention-based view</li>
-            <li>Decision-making</li>
-            <li>Paradoxes</li>
-            <li>Ambidexterity</li>
-            <li>Emotions in transformation</li>
-            <li>Technology adoption</li>
-            <li>Digital transformation</li>
-            <li>Open innovation and strategy</li>
-            <li>Mixed-methods design</li>
-            <li>Practice-based view</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Skills</h3>
-          <ul class="chips">
-            <li>Python</li>
-            <li>R</li>
-            <li>STATA</li>
-            <li>NVivo</li>
-            <li>SmartPLS</li>
-            <li>Academic writing</li>
-            <li>Qualitative interviewing</li>
-            <li>Teaching and assessment</li>
-          </ul>
-        </article>
+    <section class="view" data-view="publications">
+      <h2 class="title">Publications</h2>
+      <h3 class="group">Under review</h3>
+      <div class="row">
+        <span class="when">2026</span>
+        <div>
+          <h4>Acquiring under Pressure. How Environmental Conditions and Relative Performance Shape Target Search and Integration Behaviour</h4>
+          <p>S. Jahandoost, R. Barwinski, F. Bauer, T. Chaturvedi and M. Friesl</p>
+          <p class="status">Under major revision at Long Range Planning (LRP-D-26-00642)</p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="block" id="achievements">
-    <div class="container">
-      <h2>Achievements</h2>
-
-      <h3 class="sub-h" style="margin-top:0">Academic paper</h3>
-      <article class="entry">
-        <div class="top">
-          <h3>Acquiring under Pressure. How Environmental Conditions and Relative Performance Shape Target Search and Integration Behaviour</h3>
-          <span class="when">2026</span>
+    <section class="view" data-view="talks">
+      <h2 class="title">Talks</h2>
+      <div class="row">
+        <span class="when">December 2026</span>
+        <div>
+          <h4>The Attention Life Cycle of the Deal. From Cue Ambiguity in Screening to Attentional Legacy Across Sequential Acquisitions</h4>
+          <p class="status">5th Annual European M&amp;A Institute, Bristol, UK. Accepted.</p>
         </div>
-        <p class="status">Long Range Planning (under revision, LRP-D-26-00642)</p>
-        <p>S. Jahandoost, R. Barwinski, F. Bauer, T. Chaturvedi and M. Friesl</p>
-      </article>
-
-      <h3 class="sub-h">Conference papers</h3>
-      <article class="entry">
-        <div class="top">
-          <h3>The Attention Life Cycle of the Deal. From Cue Ambiguity in Screening to Attentional Legacy Across Sequential Acquisitions</h3>
-          <span class="when">December 2026</span>
-        </div>
-        <p class="status">5th Annual European M&amp;A Institute, Bristol, UK (accepted)</p>
-      </article>
-      <article class="entry">
-        <div class="top">
-          <h3>Cue Specificity and Attention Allocation in M&amp;A. How Issue Ambiguity Shapes Acquisition Behaviour</h3>
-          <span class="when">November 2025</span>
-        </div>
-        <p class="status">4th Annual European M&amp;A Institute, Helsinki, Finland (presented)</p>
-      </article>
-
-      <h3 class="sub-h">Award</h3>
-      <article class="entry">
-        <div class="top">
-          <h3>Four-Year Bursary, University of Bristol</h3>
-          <span class="when">2024 to 2026</span>
-        </div>
-        <p>Former PhD candidate at the University of Bristol and recipient of a four-year bursary (£20,780 annually).</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="block alt" id="experience">
-    <div class="container">
-      <h2>Experience</h2>
-      <article class="entry">
-        <div class="top">
-          <h3>Teaching and Marking, University of Bristol</h3>
-          <span class="when">2024 to 2026</span>
-        </div>
-        <p>Delivered over 600 hours of paid teaching and assessment support, including leading seminars and student engagement activities.</p>
-      </article>
-      <article class="entry">
-        <div class="top">
-          <h3>Associate Researcher, University of Bristol</h3>
-          <span class="when">2025 to 2026</span>
-        </div>
-        <p>Collaborated with the University of Bristol Gambling Research Group on paid data collection, contributing to research outputs.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="block" id="education">
-    <div class="container">
-      <h2>Education</h2>
-      <article class="entry">
-        <div class="top">
-          <h3>Master of Business and Management</h3>
-          <span class="when">2018 to 2020</span>
-        </div>
-        <p>Islamic Azad University, Iran. Grade 3.19/4, top 30%, Merit.</p>
-      </article>
-      <article class="entry">
-        <div class="top">
-          <h3>Bachelor of Business and Management</h3>
-          <span class="when">2014 to 2016</span>
-        </div>
-        <p>Kooshyar Institute of Higher Education, Iran. Grade 2.99/4, top 35%, Merit.</p>
-      </article>
-      <article class="entry">
-        <div class="top">
-          <h3>Associate Degree in Business and Management</h3>
-          <span class="when">2012 to 2014</span>
-        </div>
-        <p>Rahbord Institute of Higher Education, Iran. Grade 3.48/4, top 20%, Distinction.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="block alt" id="contact">
-    <div class="container">
-      <div class="contact-box">
-        <h2>Contact</h2>
-        <p>I am looking for a doctoral supervisor and a programme where my research on attention, decisions and open strategy fits. If that sounds close to your work, write to me. References are available on request.</p>
-        <div class="btns">
-          <a class="btn primary" href="mailto:jahandoost21@gmail.com">jahandoost21@gmail.com</a>
-          <a class="btn ghost" href="https://www.linkedin.com/">LinkedIn</a>
-          <a class="btn ghost" href="https://orcid.org/">ORCID</a>
-        </div>
-        <p style="margin:1.4rem 0 0">Guilan, Iran</p>
       </div>
-    </div>
-  </section>
-</main>
+      <div class="row">
+        <span class="when">November 2025</span>
+        <div>
+          <h4>Cue Specificity and Attention Allocation in M&amp;A. How Issue Ambiguity Shapes Acquisition Behaviour</h4>
+          <p class="status">4th Annual European M&amp;A Institute, Helsinki, Finland. Presented.</p>
+        </div>
+      </div>
+    </section>
 
-<footer>
-  <div class="container">&copy; 2026 John Jahandoost</div>
-</footer>
+    <section class="view" data-view="experience">
+      <h2 class="title">Experience</h2>
+      <div class="row">
+        <span class="when">2025 to 2026</span>
+        <div>
+          <h4>Associate Researcher, University of Bristol</h4>
+          <p>Worked with the Gambling Research Group on paid data collection and contributed to research outputs.</p>
+        </div>
+      </div>
+      <div class="row">
+        <span class="when">2024 to 2026</span>
+        <div>
+          <h4>Teaching and Marking, University of Bristol</h4>
+          <p>Delivered over 600 hours of paid teaching and assessment support, including leading seminars and student engagement activities.</p>
+        </div>
+      </div>
+      <div class="row">
+        <span class="when">2024 to 2026</span>
+        <div>
+          <h4>PhD Candidate, University of Bristol</h4>
+          <p>Former PhD candidate and recipient of a four-year bursary (£20,780 annually).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" data-view="cv">
+      <h2 class="title">CV</h2>
+      <h3 class="group">Education</h3>
+      <div class="row">
+        <span class="when">2018 to 2020</span>
+        <div>
+          <h4>Master of Business and Management</h4>
+          <p>Islamic Azad University, Iran. Grade 3.19/4, top 30%, Merit.</p>
+        </div>
+      </div>
+      <div class="row">
+        <span class="when">2014 to 2016</span>
+        <div>
+          <h4>Bachelor of Business and Management</h4>
+          <p>Kooshyar Institute of Higher Education, Iran. Grade 2.99/4, top 35%, Merit.</p>
+        </div>
+      </div>
+      <div class="row">
+        <span class="when">2012 to 2014</span>
+        <div>
+          <h4>Associate Degree in Business and Management</h4>
+          <p>Rahbord Institute of Higher Education, Iran. Grade 3.48/4, top 20%, Distinction.</p>
+        </div>
+      </div>
+      <h3 class="group">Skills</h3>
+      <ul class="tags">
+        <li>Python</li><li>R</li><li>STATA</li><li>NVivo</li><li>SmartPLS</li>
+        <li>Academic writing</li><li>Qualitative interviewing</li><li>Teaching and assessment</li>
+      </ul>
+      <p style="margin-top:1.6rem;color:var(--muted)">References are available on request.</p>
+      <a class="btn" href="cv.pdf">Download CV (PDF)</a>
+    </section>
+
+  </main>
+</div>
+
+<footer>&copy; 2026 John Jahandoost</footer>
 
 <script>
 (function () {
   var root = document.documentElement;
+  var views = document.querySelectorAll(".view");
+  var tabs = document.querySelectorAll("#tabs a");
+  var names = [];
+  views.forEach(function (v) { names.push(v.getAttribute("data-view")); });
+
+  function show(name) {
+    if (names.indexOf(name) === -1) name = "about";
+    views.forEach(function (v) { v.classList.toggle("active", v.getAttribute("data-view") === name); });
+    tabs.forEach(function (a) {
+      if (a.getAttribute("data-tab") === name) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    window.scrollTo({ top: 0 });
+  }
+  function fromHash() { show(location.hash.replace("#", "")); }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+
   var btn = document.getElementById("themeToggle");
   var icon = document.getElementById("themeIcon");
   var label = document.getElementById("themeLabel");
